@@ -1,8 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import { weddingData } from '../data/weddingData';
+import { ambientMusic } from '../utils/ambientMusic';
+import { submitDuaToPrivateSheet } from '../utils/duaSubmission';
 
 const MAX_WISH_LENGTH = 220;
+const MAX_NAME_LENGTH = 60;
 
 const BG_LANTERNS = [
   { left: '10%', size: 22, delay: '0s', duration: '13s' },
@@ -30,23 +33,41 @@ const TRAIL_SPARKS = [
 ];
 
 export function DuaLanternSection() {
+  const [guestName, setGuestName] = useState('');
   const [wishInput, setWishInput] = useState('');
   const [submittedWish, setSubmittedWish] = useState('');
+  const [submittedName, setSubmittedName] = useState('');
   const [released, setReleased] = useState(false);
   const [launchKey, setLaunchKey] = useState(0);
 
   const handleRelease = (e: FormEvent) => {
     e.preventDefault();
-    const trimmed = wishInput.trim();
-    setSubmittedWish(trimmed || weddingData.duaLantern.defaultWish);
+    const trimmedWish = wishInput.trim();
+    const trimmedName = guestName.trim();
+    const displayWish = trimmedWish || weddingData.duaLantern.defaultWish;
+
+    setSubmittedWish(displayWish);
+    setSubmittedName(trimmedName);
     setReleased(true);
     setLaunchKey((prev) => prev + 1);
+    ambientMusic.playLanternChime();
+
+    // Save privately to the family's Google Sheet (when configured)
+    if (trimmedWish || trimmedName) {
+      void submitDuaToPrivateSheet({
+        guestName: trimmedName || 'Anonymous Well-Wisher',
+        wish: displayWish,
+        submittedAt: new Date().toISOString(),
+      });
+    }
   };
 
   const handleReplay = () => {
     setReleased(false);
+    setGuestName('');
     setWishInput('');
     setSubmittedWish('');
+    setSubmittedName('');
   };
 
   return (
@@ -189,6 +210,9 @@ export function DuaLanternSection() {
           {released && (
             <div className="released-wish-banner">
               <p className="released-wish-quote">&ldquo;{submittedWish}&rdquo;</p>
+              {submittedName && (
+                <p className="released-wish-author">&mdash; {submittedName}</p>
+              )}
               <p className="released-thankyou">{weddingData.duaLantern.closingMessage}</p>
             </div>
           )}
@@ -196,6 +220,18 @@ export function DuaLanternSection() {
 
         {!released ? (
           <form className="lantern-form" onSubmit={handleRelease}>
+            <label htmlFor="dua-name-input" className="sr-only">
+              Your Name (optional)
+            </label>
+            <input
+              id="dua-name-input"
+              type="text"
+              className="lantern-input"
+              maxLength={MAX_NAME_LENGTH}
+              value={guestName}
+              onChange={(e) => setGuestName(e.target.value)}
+              placeholder="Your name (optional)"
+            />
             <label htmlFor="dua-wish-input" className="sr-only">
               Write your dua or wedding wish (optional)
             </label>
@@ -209,9 +245,14 @@ export function DuaLanternSection() {
               placeholder="Write your dua or heartfelt wish for Irfan & Naziya (optional)..."
             />
             <div className="lantern-form-footer">
-              <span className="lantern-char-count">
-                {wishInput.length}/{MAX_WISH_LENGTH}
-              </span>
+              <div className="lantern-meta-bar">
+                <span className="lantern-privacy-note">
+                  Shared privately with the family
+                </span>
+                <span className="lantern-char-count">
+                  {wishInput.length}/{MAX_WISH_LENGTH}
+                </span>
+              </div>
               <button type="submit" className="btn-lantern">
                 <Sparkles size={18} aria-hidden="true" />
                 <span>{weddingData.duaLantern.buttonLabel}</span>

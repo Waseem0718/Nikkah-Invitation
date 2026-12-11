@@ -1212,9 +1212,18 @@ body.scroll-locked {
   font-style: italic;
   font-size: clamp(1.05rem, 3.2vw, 1.22rem);
   color: #f7e6c4;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   overflow-wrap: anywhere;
   word-break: break-word;
+}
+
+.released-wish-author {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #e4bf6b;
+  margin-bottom: 10px;
 }
 
 .released-thankyou {
@@ -1231,7 +1240,29 @@ body.scroll-locked {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+}
+
+.lantern-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(213, 193, 158, 0.55);
+  background: rgba(253, 251, 250, 0.12);
+  color: var(--ivory-light);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.lantern-input::placeholder {
+  color: rgba(245, 240, 236, 0.72);
+}
+
+.lantern-input:focus {
+  outline: none;
+  border-color: #f3dfb8;
+  background: rgba(253, 251, 250, 0.18);
 }
 
 .lantern-textarea {
@@ -1265,8 +1296,20 @@ body.scroll-locked {
   gap: 10px;
 }
 
+.lantern-meta-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lantern-privacy-note {
+  font-size: 0.75rem;
+  color: rgba(245, 240, 236, 0.78);
+}
+
 .lantern-char-count {
-  align-self: flex-end;
   font-size: 0.76rem;
   color: rgba(245, 240, 236, 0.75);
 }
