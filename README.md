@@ -1,6 +1,6 @@
-# Nikkah Invitation — Naziya Banu A & Irfan Khan I
+# Nikkah Invitation — Irfan Khan I & Naziya Banu A
 
-A premium, mobile-first digital Muslim wedding invitation website celebrating the Nikkah & Valima of **Naziya Banu A** and **Irfan Khan I** on **Thursday, 14 January 2027** at **Sri Selvavinayagar Mahal, Shenbakkam, Vellore, Tamil Nadu**.
+A premium, mobile-first digital Muslim wedding invitation website celebrating the Nikkah & Valima of **Irfan Khan I** and **Naziya Banu A** on **Thursday, 14 January 2027** at **Sri Selvavinayagar Mahal, Shenbakkam, Vellore, Tamil Nadu**.
 
 ## Tech Stack
 - **React 19** + **Vite 6** + **TypeScript**

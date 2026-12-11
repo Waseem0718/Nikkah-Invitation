@@ -51,13 +51,13 @@ export function Countdown() {
         <span className="ornament-diamond" />
       </div>
 
-      <div className="luxury-card">
+      <div className="luxury-card countdown-card">
         {remaining.isComplete ? (
           <div className="countdown-celebration">
             <h3>Mubarak! The Blessed Day Has Arrived</h3>
             <p className="section-subtitle">
               May Almighty Allah shower eternal love, peace, and barakah upon{' '}
-              {weddingData.bride.name} &amp; {weddingData.groom.name}.
+              {weddingData.groom.name} &amp; {weddingData.bride.name}.
             </p>
           </div>
         ) : (
@@ -82,7 +82,7 @@ export function Countdown() {
             </div>
 
             <p className="countdown-note">
-              Until the Nikkah of {weddingData.bride.shortName} &amp; {weddingData.groom.shortName}{' '}
+              Until the Nikkah of {weddingData.groom.shortName} &amp; {weddingData.bride.shortName}{' '}
               on {weddingData.displayDay}, {weddingData.displayDate}
             </p>
           </>

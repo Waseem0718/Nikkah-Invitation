@@ -206,7 +206,7 @@ export function DuaLanternSection() {
               maxLength={MAX_WISH_LENGTH}
               value={wishInput}
               onChange={(e) => setWishInput(e.target.value)}
-              placeholder="Write your dua or heartfelt wish for Naziya & Irfan (optional)..."
+              placeholder="Write your dua or heartfelt wish for Irfan & Naziya (optional)..."
             />
             <div className="lantern-form-footer">
               <span className="lantern-char-count">

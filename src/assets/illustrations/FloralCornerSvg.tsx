@@ -27,15 +27,15 @@ export function FloralCornerSvg({ position }: FloralCornerProps) {
 
       {/* Main lavender rose */}
       <g transform="translate(46 96)">
-        <circle cx="0" cy="0" r="22" fill="#CDB2CE" stroke="#796172" strokeOpacity="0.4" />
+        <circle cx="0" cy="0" r="22" fill="#B98CC9" stroke="#59286E" strokeOpacity="0.45" />
         <path
           d="M-12 -6 C-8 -16, 10 -16, 13 -4 C16 8, 4 16, -8 12 C-16 9, -16 -2, -6 -6 C2 -9, 8 -2, 5 5 C2 9, -5 8, -5 2"
           fill="none"
-          stroke="#796172"
+          stroke="#59286E"
           strokeWidth="1.5"
           strokeLinecap="round"
         />
-        <circle cx="0" cy="0" r="5" fill="#AD92AF" fillOpacity="0.7" />
+        <circle cx="0" cy="0" r="5" fill="#854D9E" fillOpacity="0.75" />
       </g>
 
       {/* Ivory rose */}

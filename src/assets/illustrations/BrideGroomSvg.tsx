@@ -13,21 +13,21 @@ export function BrideGroomSvg() {
           <stop offset="100%" stopColor="#FDFBFA" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="bridalGown" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#D7CACF" />
-          <stop offset="45%" stopColor="#CDB2CE" />
-          <stop offset="100%" stopColor="#AD92AF" />
+          <stop offset="0%" stopColor="#D7BDE6" />
+          <stop offset="45%" stopColor="#B98CC9" />
+          <stop offset="100%" stopColor="#854D9E" />
         </linearGradient>
         <linearGradient id="bridalVeil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FDFBFA" stopOpacity="0.92" />
-          <stop offset="100%" stopColor="#CDB2CE" stopOpacity="0.58" />
+          <stop offset="0%" stopColor="#FFFDF9" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#B98CC9" stopOpacity="0.58" />
         </linearGradient>
         <linearGradient id="sherwaniGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FDFBFA" />
-          <stop offset="100%" stopColor="#EAE4E4" />
+          <stop offset="0%" stopColor="#FFFDF9" />
+          <stop offset="100%" stopColor="#F4EAF8" />
         </linearGradient>
         <linearGradient id="stoleGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#796172" />
-          <stop offset="100%" stopColor="#AD92AF" />
+          <stop offset="0%" stopColor="#59286E" />
+          <stop offset="100%" stopColor="#854D9E" />
         </linearGradient>
       </defs>
 

@@ -3,16 +3,16 @@ import { weddingData } from '../data/weddingData';
 export function FamilySection() {
   const families = [
     {
-      key: 'bride',
-      title: weddingData.bride.familyTitle,
-      person: weddingData.bride.name,
-      members: weddingData.bride.members,
-    },
-    {
       key: 'groom',
       title: weddingData.groom.familyTitle,
       person: weddingData.groom.name,
       members: weddingData.groom.members,
+    },
+    {
+      key: 'bride',
+      title: weddingData.bride.familyTitle,
+      person: weddingData.bride.name,
+      members: weddingData.bride.members,
     },
   ];
 

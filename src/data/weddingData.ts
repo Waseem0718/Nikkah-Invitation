@@ -9,6 +9,12 @@ export interface WeddingEvent {
   icon: 'nikkah' | 'valima';
 }
 
+export interface TimelineItem {
+  time: string;
+  title: string;
+  detail: string;
+}
+
 export interface FamilyMember {
   relation: string;
   name: string;
@@ -29,20 +35,9 @@ export interface FamilyContactGroup {
 }
 
 export const weddingData = {
-  monogram: 'N & I',
+  monogram: 'I & N',
   bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
   bismillahEnglish: 'In the name of Allah, the Most Gracious, the Most Merciful',
-
-  bride: {
-    name: 'Naziya Banu A',
-    shortName: 'Naziya Banu',
-    familyTitle: "Bride's Family",
-    members: [
-      { relation: 'Father', name: 'Abdhul Subhan S' },
-      { relation: 'Mother', name: 'Yasmeen A' },
-      { relation: 'Brother', name: 'Bilal A' },
-    ] as FamilyMember[],
-  },
 
   groom: {
     name: 'Irfan Khan I',
@@ -52,6 +47,17 @@ export const weddingData = {
       { relation: 'Father', name: 'Late Imran Khan A', isLate: true },
       { relation: 'Mother', name: 'Hasina Banu I' },
       { relation: 'Sister', name: 'Fouziya Banu I' },
+    ] as FamilyMember[],
+  },
+
+  bride: {
+    name: 'Naziya Banu A',
+    shortName: 'Naziya Banu',
+    familyTitle: "Bride's Family",
+    members: [
+      { relation: 'Father', name: 'Abdhul Subhan S' },
+      { relation: 'Mother', name: 'Yasmeen A' },
+      { relation: 'Brother', name: 'Bilal A' },
     ] as FamilyMember[],
   },
 
@@ -77,7 +83,7 @@ export const weddingData = {
       day: 'Thursday',
       time: '11:30 AM – 12:30 PM',
       description:
-        'Join us as Naziya Banu A and Irfan Khan I unite in the sacred bond of Nikkah with the blessings of Almighty Allah.',
+        'Join us as Irfan Khan I and Naziya Banu A unite in the sacred bond of Nikkah with the blessings of Almighty Allah.',
       icon: 'nikkah',
     },
     {
@@ -92,6 +98,29 @@ export const weddingData = {
       icon: 'valima',
     },
   ] as WeddingEvent[],
+
+  timeline: [
+    {
+      time: '11:30 AM',
+      title: 'Nikkah Begins',
+      detail: 'Recitation & sacred solemnization',
+    },
+    {
+      time: '12:30 PM',
+      title: 'Nikkah Concludes',
+      detail: 'Duas & family greetings',
+    },
+    {
+      time: '1:00 PM',
+      title: 'Valima Begins',
+      detail: 'Wedding banquet & celebration',
+    },
+    {
+      time: '3:00 PM',
+      title: 'Valima Concludes',
+      detail: 'Warm farewells & blessings',
+    },
+  ] as TimelineItem[],
 
   venue: {
     name: 'Sri Selvavinayagar Mahal',
@@ -141,21 +170,20 @@ export const weddingData = {
   duaLantern: {
     title: 'Send Your Duas & Blessings',
     intro:
-      'A beautiful beginning deserves beautiful duas. Leave your heartfelt wishes and release a lantern carrying your blessings for Naziya & Irfan.',
+      'A beautiful beginning deserves beautiful duas. Leave your heartfelt wishes and release a lantern carrying your blessings for Irfan & Naziya.',
     buttonLabel: 'Release My Dua Lantern',
     replayLabel: 'Release Another Lantern',
-    defaultWish: 'Heartfelt duas & barakah for Naziya & Irfan',
+    defaultWish: 'Heartfelt duas & barakah for Irfan & Naziya',
     closingMessage:
-      'May Allah bless Naziya & Irfan with endless love, happiness, understanding and barakah in their journey together. Ameen!',
+      'May Allah bless Irfan & Naziya with endless love, happiness, understanding and barakah in their journey together. Ameen!',
   },
 
   closing: {
+    headline: 'Your presence, prayers and blessings will make our celebration truly special.',
     duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
     duaEnglish:
       'May Allah bless you both, shower His blessings upon you, and unite you together in goodness.',
-    thankYou:
-      'We sincerely thank you for your love, duas, and gracious presence as Naziya Banu A & Irfan Khan I begin this blessed new chapter together.',
     hostedBy: 'With Warm Regards & Best Compliments From',
-    familiesLine: 'The Families of Abdhul Subhan S & Late Imran Khan A',
+    familiesLine: 'The Families of Late Imran Khan A & Abdhul Subhan S',
   },
 };

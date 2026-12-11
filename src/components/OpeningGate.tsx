@@ -24,9 +24,9 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
         <p className="gate-eyebrow">The Nikkah Of</p>
 
         <h1 className="gate-names">
-          {weddingData.bride.name}
-          <span>&amp;</span>
           {weddingData.groom.name}
+          <span>&amp;</span>
+          {weddingData.bride.name}
         </h1>
 
         <p className="gate-date">
