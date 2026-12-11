@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AmbientParticles } from './components/AmbientParticles';
 import { ClosingSection } from './components/ClosingSection';
+import { ContactSection } from './components/ContactSection';
 import { Countdown } from './components/Countdown';
+import { DuaLanternSection } from './components/DuaLanternSection';
 import { EventsSection } from './components/EventsSection';
 import { FamilySection } from './components/FamilySection';
 import { HeroInvitation } from './components/HeroInvitation';
@@ -75,6 +77,8 @@ export function App() {
         <EventsSection />
         <VenueSection />
         <FamilySection />
+        <ContactSection />
+        <DuaLanternSection />
       </main>
 
       <ClosingSection />

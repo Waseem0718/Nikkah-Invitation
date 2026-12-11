@@ -15,6 +15,19 @@ export interface FamilyMember {
   isLate?: boolean;
 }
 
+export interface FamilyContact {
+  label: string;
+  phone: string;
+  telHref: string;
+  whatsappHref: string;
+}
+
+export interface FamilyContactGroup {
+  id: string;
+  familyName: string;
+  contacts: FamilyContact[];
+}
+
 export const weddingData = {
   monogram: 'N & I',
   bismillahArabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -84,6 +97,56 @@ export const weddingData = {
     name: 'Sri Selvavinayagar Mahal',
     location: 'Shenbakkam, Vellore, Tamil Nadu',
     mapsUrl: 'https://maps.app.goo.gl/vvbqJCEbLZtG4K7T6',
+  },
+
+  contactGroups: [
+    {
+      id: 'groom-contacts',
+      familyName: "Groom's Family",
+      contacts: [
+        {
+          label: 'Contact Person 1',
+          phone: '9994615786',
+          telHref: 'tel:+919994615786',
+          whatsappHref: 'https://wa.me/919994615786',
+        },
+        {
+          label: 'Contact Person 2',
+          phone: '9677401372',
+          telHref: 'tel:+919677401372',
+          whatsappHref: 'https://wa.me/919677401372',
+        },
+      ],
+    },
+    {
+      id: 'bride-contacts',
+      familyName: "Bride's Family",
+      contacts: [
+        {
+          label: 'Contact Person 1',
+          phone: '6381274620',
+          telHref: 'tel:+916381274620',
+          whatsappHref: 'https://wa.me/916381274620',
+        },
+        {
+          label: 'Contact Person 2',
+          phone: '6374046620',
+          telHref: 'tel:+916374046620',
+          whatsappHref: 'https://wa.me/916374046620',
+        },
+      ],
+    },
+  ] as FamilyContactGroup[],
+
+  duaLantern: {
+    title: 'Send Your Duas & Blessings',
+    intro:
+      'A beautiful beginning deserves beautiful duas. Leave your heartfelt wishes and release a lantern carrying your blessings for Naziya & Irfan.',
+    buttonLabel: 'Release My Dua Lantern',
+    replayLabel: 'Release Another Lantern',
+    defaultWish: 'Heartfelt duas & barakah for Naziya & Irfan',
+    closingMessage:
+      'May Allah bless Naziya & Irfan with endless love, happiness, understanding and barakah in their journey together. Ameen!',
   },
 
   closing: {
