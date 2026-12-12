@@ -1,8 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "nikkah-invitation",
+  "name": "naziya-irfan-nikkah-invitation",
   "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  "previews": {}
 }
