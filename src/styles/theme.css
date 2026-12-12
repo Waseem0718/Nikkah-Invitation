@@ -99,10 +99,10 @@ body.scroll-locked {
 /* Typography helpers */
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 8px;
@@ -110,16 +110,16 @@ body.scroll-locked {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 5.6vw, 2.6rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+  font-weight: 600;
   color: var(--plum);
   line-height: 1.2;
   letter-spacing: 0.02em;
 }
 
 .section-subtitle {
-  font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 2.8vw, 1.06rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.14rem, 3vw, 1.32rem);
   font-weight: 500;
   color: var(--plum-deep);
   max-width: 600px;
@@ -246,58 +246,103 @@ body.scroll-locked {
   top: 0;
   left: 0;
   right: 0;
-  height: 22px;
-  z-index: 5;
-  background: linear-gradient(180deg, #4b2d7a 0%, #7356a8 78%, #d9b45b 100%);
-  box-shadow: 0 4px 16px rgba(42, 22, 74, 0.35);
-  transition: transform 0.9s ease 0.25s, opacity 0.8s ease 0.9s;
+  height: clamp(34px, 6vw, 58px);
+  z-index: 6;
+  filter: drop-shadow(0 6px 14px rgba(34, 16, 64, 0.42));
+  transition: transform 0.95s ease 0.35s, opacity 0.85s ease 0.95s;
 }
 
 .opening-gate.is-open .curtain-valance {
-  transform: translateY(-100%);
+  transform: translateY(-105%);
   opacity: 0;
 }
 
-/* Realistic draped lavender silk curtains */
+/* Realistic 3D draped lavender velvet/silk wedding curtains */
 .curtain-panel {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 51%;
+  width: 52%;
   z-index: 3;
-  background-color: #7356a8;
+  background-color: #5b3b90;
   background-image:
-    repeating-linear-gradient(
+    /* Overhead stage spotlight falloff */
+    radial-gradient(ellipse at 50% 0%, rgba(255, 245, 224, 0.24) 0%, transparent 56%),
+    /* Deep organic velvet vertical drapery folds (asymmetric widths for realism) */
+    linear-gradient(
       90deg,
-      rgba(56, 31, 96, 0.38) 0px,
-      rgba(147, 117, 206, 0.22) 24px,
-      rgba(220, 206, 248, 0.28) 46px,
-      rgba(115, 86, 168, 0.16) 70px,
-      rgba(52, 28, 92, 0.36) 94px
+      rgba(36, 17, 68, 0.62) 0%,
+      rgba(130, 98, 194, 0.28) 6%,
+      rgba(218, 202, 248, 0.34) 11%,
+      rgba(64, 38, 110, 0.45) 17%,
+      rgba(155, 124, 214, 0.24) 24%,
+      rgba(225, 212, 250, 0.3) 31%,
+      rgba(48, 26, 86, 0.52) 39%,
+      rgba(146, 114, 208, 0.26) 47%,
+      rgba(214, 198, 246, 0.32) 55%,
+      rgba(54, 30, 96, 0.48) 63%,
+      rgba(156, 126, 216, 0.28) 72%,
+      rgba(226, 214, 250, 0.34) 80%,
+      rgba(46, 24, 84, 0.56) 89%,
+      rgba(128, 96, 192, 0.26) 95%,
+      rgba(34, 15, 64, 0.65) 100%
     ),
-    linear-gradient(180deg, #5e3f93 0%, #8364bd 42%, #9a7ed1 75%, #6a4c9e 100%);
-  box-shadow: inset 0 0 54px rgba(36, 18, 66, 0.45);
-  transition: transform 1.65s cubic-bezier(0.68, 0, 0.24, 1);
+    /* Vertical depth lighting from top rod down to floor hem */
+    linear-gradient(180deg, #432673 0%, #6f4ea8 32%, #8566be 68%, #4d2e80 100%);
+  box-shadow:
+    inset 0 28px 46px rgba(28, 12, 56, 0.55),
+    inset 0 -36px 56px rgba(28, 12, 56, 0.48);
+  transition: transform 1.85s cubic-bezier(0.62, 0.04, 0.22, 1);
   will-change: transform;
 }
 
 .curtain-panel.left {
   left: 0;
-  transform-origin: left center;
+  transform-origin: left top;
+  box-shadow:
+    inset 0 28px 46px rgba(28, 12, 56, 0.55),
+    inset 0 -36px 56px rgba(28, 12, 56, 0.48),
+    10px 0 28px rgba(24, 10, 48, 0.42);
 }
 
 .curtain-panel.right {
   right: 0;
-  transform-origin: right center;
+  transform-origin: right top;
+  box-shadow:
+    inset 0 28px 46px rgba(28, 12, 56, 0.55),
+    inset 0 -36px 56px rgba(28, 12, 56, 0.48),
+    -10px 0 28px rgba(24, 10, 48, 0.42);
 }
 
+/* Soft silk/velvet diagonal sheen overlay */
+.curtain-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 250, 240, 0.08) 46%,
+    rgba(235, 214, 156, 0.09) 52%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+/* Ornate double-stitched antique gold inner border trim */
 .curtain-gold-trim {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 10px;
-  background: linear-gradient(180deg, #e9c979 0%, #b88424 35%, #f5dfa2 68%, #b88424 100%);
-  box-shadow: 0 0 14px rgba(233, 201, 121, 0.55);
+  width: 14px;
+  background: linear-gradient(
+    90deg,
+    #8d6014 0%,
+    #e9c774 32%,
+    #fff0c2 50%,
+    #c69028 72%,
+    #7e5310 100%
+  );
+  box-shadow: 0 0 18px rgba(233, 199, 116, 0.48);
 }
 
 .curtain-panel.left .curtain-gold-trim {
@@ -308,12 +353,13 @@ body.scroll-locked {
   left: 0;
 }
 
+/* Natural fabric-gathering glide open */
 .opening-gate.is-open .curtain-panel.left {
-  transform: translateX(-104%);
+  transform: translateX(-96%) scaleX(0.76) skewY(-1.2deg);
 }
 
 .opening-gate.is-open .curtain-panel.right {
-  transform: translateX(104%);
+  transform: translateX(96%) scaleX(0.76) skewY(1.2deg);
 }
 
 /* Shimmering couple name reveal behind curtains */
@@ -349,10 +395,10 @@ body.scroll-locked {
 
 .curtain-reveal-eyebrow {
   display: block;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 14px;
@@ -361,9 +407,9 @@ body.scroll-locked {
 .curtain-reveal-names {
   font-family: var(--font-display);
   font-size: clamp(2rem, 8.2vw, 3.6rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.18;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -374,12 +420,13 @@ body.scroll-locked {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1.8rem, 6vw, 2.7rem);
+  color: var(--gold);
 }
 
 .curtain-reveal-date {
   margin-top: 16px;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -457,10 +504,10 @@ body.scroll-locked {
 }
 
 .gate-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -468,13 +515,13 @@ body.scroll-locked {
 .gate-names {
   font-family: var(--font-display);
   font-size: clamp(1.55rem, 6vw, 2rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--plum);
   margin: 10px 0 6px;
   line-height: 1.25;
 }
 
-.gate-names span {
+.gate-names .gate-amp {
   display: block;
   font-family: var(--font-serif);
   font-style: italic;
@@ -484,11 +531,11 @@ body.scroll-locked {
 }
 
 .gate-date {
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
   font-weight: 600;
   color: var(--taupe);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 22px;
 }
@@ -625,8 +672,8 @@ body.scroll-locked {
 }
 
 .hero-message {
-  font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 2.9vw, 1.06rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 3.3vw, 1.34rem);
   font-weight: 500;
   line-height: 1.72;
   color: var(--plum-deep);
@@ -740,9 +787,9 @@ body.scroll-locked {
 
 .countdown-note {
   margin-top: 20px;
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  font-weight: 500;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
   color: var(--plum-deep);
 }
 
@@ -838,8 +885,8 @@ body.scroll-locked {
 }
 
 .event-description {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
   font-weight: 500;
   color: var(--plum-deep);
   line-height: 1.65;
@@ -940,11 +987,11 @@ body.scroll-locked {
 
 .family-member-name {
   display: block;
-  font-family: var(--font-sans);
-  font-size: 1.06rem;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
   font-weight: 600;
   color: var(--plum-deep);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .family-member-late {
@@ -1089,9 +1136,10 @@ body.scroll-locked {
 
 .floating-petal {
   position: absolute;
-  top: -28px;
-  border-radius: 75% 0 75% 0;
+  top: -32px;
   opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 3px rgba(72, 43, 118, 0.14));
 }
 
 .twinkling-star {
@@ -1179,8 +1227,8 @@ body.scroll-locked {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-sans);
-  font-size: 1.12rem;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--plum-deep);
@@ -1734,7 +1782,7 @@ body.scroll-locked {
   margin-bottom: 6px;
 }
 
-.closing-couple-names span {
+.closing-couple-names .closing-amp {
   font-family: var(--font-serif);
   font-style: italic;
   color: var(--gold);

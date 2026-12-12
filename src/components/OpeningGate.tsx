@@ -39,10 +39,10 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
         <div className="curtain-reveal-content">
           <p className="curtain-reveal-bismillah">{weddingData.bismillahArabic}</p>
           <span className="curtain-reveal-eyebrow">With the Blessings of Almighty Allah</span>
-          <p className="curtain-reveal-names shimmer-text">
-            <span>{weddingData.groom.name}</span>
+          <p className="curtain-reveal-names">
+            <span className="couple-name-shimmer">{weddingData.groom.name}</span>
             <span className="curtain-reveal-amp">&amp;</span>
-            <span>{weddingData.bride.name}</span>
+            <span className="couple-name-shimmer">{weddingData.bride.name}</span>
           </p>
           <p className="curtain-reveal-date">
             {weddingData.displayDay} &bull; {weddingData.displayDate}
@@ -50,14 +50,41 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
         </div>
       </div>
 
-      {/* Top ornamental golden valance */}
-      <div className="curtain-valance" aria-hidden="true" />
+      {/* Sculpted top velvet pelmet / valance with gold scalloped trim */}
+      <div className="curtain-valance" aria-hidden="true">
+        <svg viewBox="0 0 1200 72" preserveAspectRatio="none" width="100%" height="100%">
+          <defs>
+            <linearGradient id="valanceVelvet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#351C5B" />
+              <stop offset="65%" stopColor="#5C3B8F" />
+              <stop offset="100%" stopColor="#462875" />
+            </linearGradient>
+            <linearGradient id="valanceGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#C9972E" />
+              <stop offset="50%" stopColor="#F5DEA0" />
+              <stop offset="100%" stopColor="#C9972E" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 0 H1200 V34 Q1050 68 900 34 Q750 68 600 34 Q450 68 300 34 Q150 68 0 34 Z"
+            fill="url(#valanceVelvet)"
+          />
+          <path
+            d="M0 34 Q150 68 300 34 Q450 68 600 34 Q750 68 900 34 Q1050 68 1200 34"
+            fill="none"
+            stroke="url(#valanceGold)"
+            strokeWidth="3.2"
+          />
+        </svg>
+      </div>
 
-      {/* Left & Right draped lavender fabric curtains */}
+      {/* Left & Right luxurious velvet wedding curtains */}
       <div className="curtain-panel left" aria-hidden="true">
+        <div className="curtain-sheen" />
         <div className="curtain-gold-trim" />
       </div>
       <div className="curtain-panel right" aria-hidden="true">
+        <div className="curtain-sheen" />
         <div className="curtain-gold-trim" />
       </div>
 
@@ -71,9 +98,9 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
         <p className="gate-eyebrow">A Special Invitation Awaits You</p>
 
         <h1 className="gate-names">
-          {weddingData.groom.name}
-          <span>&amp;</span>
-          {weddingData.bride.name}
+          <span className="couple-name-shimmer">{weddingData.groom.name}</span>
+          <span className="gate-amp">&amp;</span>
+          <span className="couple-name-shimmer">{weddingData.bride.name}</span>
         </h1>
 
         <p className="gate-date">
@@ -90,7 +117,7 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
           <span>Open Invitation</span>
         </button>
 
-        <p className="gate-hint">Calm bell melody begins on tap &bull; Mute anytime</p>
+        <p className="gate-hint">Calm ambient music begins on tap &bull; Mute anytime</p>
       </div>
     </div>
   );

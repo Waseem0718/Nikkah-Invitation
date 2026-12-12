@@ -20,9 +20,9 @@ export function HeroInvitation() {
           <span className="eyebrow">The Wedding Of</span>
 
           <h1 className="hero-couple-names">
-            {weddingData.groom.name}
+            <span className="couple-name-shimmer">{weddingData.groom.name}</span>
             <span className="hero-ampersand">&amp;</span>
-            {weddingData.bride.name}
+            <span className="couple-name-shimmer">{weddingData.bride.name}</span>
           </h1>
 
           <div className="hero-date-pill">

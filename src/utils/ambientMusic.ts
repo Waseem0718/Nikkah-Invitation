@@ -1,31 +1,34 @@
-// Calm, refreshing Web Audio API crystal bell & wind-chime ambience.
-// Never autoplays before user interaction and respects mute/unmute at all times.
+// Calm, refreshing Middle Eastern-inspired ambient instrumental soundscape.
+// Uses warm low-pass filtered atmospheric pads and soft breathy ney-like modal phrases.
+// Zero bells, chimes, percussion, or vocals. Starts only after user interaction.
 
 class AmbientMusicController {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
+  private filterNode: BiquadFilterNode | null = null;
+  private droneOscs: OscillatorNode[] = [];
   private timerId: number | null = null;
   private playing = false;
-  private step = 0;
+  private phraseStep = 0;
 
-  // Uplifting, serene pentatonic + major-9th crystal bell notes (Hz)
-  private readonly bellNotes = [
-    523.25, // C5
-    659.25, // E5
-    783.99, // G5
-    987.77, // B5
-    880.0, // A5
-    659.25, // E5
-    587.33, // D5
-    783.99, // G5
-    1046.5, // C6
-    880.0, // A5
-    783.99, // G5
-    587.33, // D5
+  // Gentle D Hijaz / Bayati-inspired meditative melodic intervals (Hz)
+  // Warm, emotionally uplifting, unhurried, and softly spaced
+  private readonly modalNotes = [
+    293.66, // D4
+    329.63, // E4 (soft passing)
+    349.23, // F4
+    440.0, // A4
+    466.16, // Bb4
+    440.0, // A4
+    349.23, // F4
+    311.13, // Eb4 (gentle Middle Eastern color)
+    293.66, // D4
+    349.23, // F4
+    392.0, // G4
+    440.0, // A4
+    349.23, // F4
+    293.66, // D4
   ];
-
-  // Warm supporting low bell-pad roots (Hz)
-  private readonly padRoots = [261.63, 293.66, 220.0, 196.0];
 
   private ensureContext(): boolean {
     if (typeof window === 'undefined') return false;
@@ -36,74 +39,96 @@ class AmbientMusicController {
 
     if (!this.ctx) {
       this.ctx = new AudioCtx();
+      this.filterNode = this.ctx.createBiquadFilter();
+      this.filterNode.type = 'lowpass';
+      this.filterNode.frequency.setValueAtTime(920, this.ctx.currentTime);
+      this.filterNode.Q.setValueAtTime(0.7, this.ctx.currentTime);
+
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+
+      this.filterNode.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
     }
     return true;
   }
 
-  private playBellTone(freq: number, volume = 0.14, duration = 3.8, startDelay = 0) {
-    if (!this.ctx || !this.masterGain) return;
-    const now = this.ctx.currentTime + startDelay;
+  private startAtmosphericDrone() {
+    if (!this.ctx || !this.filterNode) return;
+    this.stopDrone();
 
-    const fundamental = this.ctx.createOscillator();
-    fundamental.type = 'sine';
-    fundamental.frequency.setValueAtTime(freq, now);
+    const now = this.ctx.currentTime;
+    // Warm D2 + A2 + D3 silk-soft drone bed with gentle detune for organic warmth
+    const droneSpecs = [
+      { freq: 146.83, detune: -3, vol: 0.09 },
+      { freq: 146.83, detune: 3, vol: 0.08 },
+      { freq: 220.0, detune: 2, vol: 0.055 },
+      { freq: 293.66, detune: -2, vol: 0.035 },
+    ];
 
-    const octave = this.ctx.createOscillator();
-    octave.type = 'sine';
-    octave.frequency.setValueAtTime(freq * 2, now);
+    droneSpecs.forEach(({ freq, detune, vol }) => {
+      if (!this.ctx || !this.filterNode) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
 
-    // Delicate metallic bell overtone (~2.76x harmonic, decays quickly for calm clarity)
-    const chime = this.ctx.createOscillator();
-    chime.type = 'sine';
-    chime.frequency.setValueAtTime(freq * 2.756, now);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.detune.setValueAtTime(detune, now);
 
-    const fundGain = this.ctx.createGain();
-    fundGain.gain.setValueAtTime(0.0001, now);
-    fundGain.gain.linearRampToValueAtTime(volume, now + 0.025);
-    fundGain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 2.2);
 
-    const octGain = this.ctx.createGain();
-    octGain.gain.setValueAtTime(0.0001, now);
-    octGain.gain.linearRampToValueAtTime(volume * 0.28, now + 0.02);
-    octGain.gain.exponentialRampToValueAtTime(0.0004, now + duration * 0.6);
-
-    const chimeGain = this.ctx.createGain();
-    chimeGain.gain.setValueAtTime(0.0001, now);
-    chimeGain.gain.linearRampToValueAtTime(volume * 0.1, now + 0.012);
-    chimeGain.gain.exponentialRampToValueAtTime(0.0003, now + 0.75);
-
-    fundamental.connect(fundGain).connect(this.masterGain);
-    octave.connect(octGain).connect(this.masterGain);
-    chime.connect(chimeGain).connect(this.masterGain);
-
-    fundamental.start(now);
-    octave.start(now);
-    chime.start(now);
-
-    fundamental.stop(now + duration + 0.1);
-    octave.stop(now + duration * 0.65 + 0.1);
-    chime.stop(now + 0.85);
+      osc.connect(gain).connect(this.filterNode);
+      osc.start(now);
+      this.droneOscs.push(osc);
+    });
   }
 
-  private playWarmPad(freq: number) {
-    if (!this.ctx || !this.masterGain) return;
+  private stopDrone() {
+    if (!this.ctx) return;
     const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    this.droneOscs.forEach((osc) => {
+      try {
+        osc.stop(now + 0.55);
+      } catch {
+        // Ignore already stopped oscillators
+      }
+    });
+    this.droneOscs = [];
+  }
 
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
+  // Soft breathy ney-flute / warm atmospheric swell (no sharp bell attack)
+  private playWarmPhraseNote(freq: number, volume = 0.085, duration = 4.4, delay = 0) {
+    if (!this.ctx || !this.filterNode) return;
+    const now = this.ctx.currentTime + delay;
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.055, now + 1.4);
-    gain.gain.exponentialRampToValueAtTime(0.0005, now + 5.2);
+    const mainOsc = this.ctx.createOscillator();
+    mainOsc.type = 'triangle';
+    mainOsc.frequency.setValueAtTime(freq * 0.996, now);
+    mainOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.55);
 
-    osc.connect(gain).connect(this.masterGain);
-    osc.start(now);
-    osc.stop(now + 5.4);
+    // Subtle warm fifth/octave breath layer
+    const softOsc = this.ctx.createOscillator();
+    softOsc.type = 'sine';
+    softOsc.frequency.setValueAtTime(freq, now);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(volume, now + 1.15);
+    env.gain.linearRampToValueAtTime(volume * 0.65, now + duration * 0.65);
+    env.gain.exponentialRampToValueAtTime(0.0004, now + duration);
+
+    const triGain = this.ctx.createGain();
+    triGain.gain.setValueAtTime(0.35, now);
+
+    mainOsc.connect(triGain).connect(env);
+    softOsc.connect(env);
+    env.connect(this.filterNode);
+
+    mainOsc.start(now);
+    softOsc.start(now);
+    mainOsc.stop(now + duration + 0.1);
+    softOsc.stop(now + duration + 0.1);
   }
 
   public start(): boolean {
@@ -119,34 +144,30 @@ class AmbientMusicController {
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-    this.masterGain.gain.linearRampToValueAtTime(0.32, now + 0.8);
+    this.masterGain.gain.linearRampToValueAtTime(0.42, now + 1.8);
 
-    // Gentle welcoming chime on open
-    this.playBellTone(523.25, 0.13, 3.6, 0);
-    this.playBellTone(659.25, 0.11, 3.6, 0.22);
-    this.playBellTone(783.99, 0.1, 4.0, 0.44);
+    this.startAtmosphericDrone();
+
+    // Gentle welcoming atmospheric swell on curtain open
+    this.playWarmPhraseNote(293.66, 0.075, 4.6, 0.2);
+    this.playWarmPhraseNote(440.0, 0.065, 4.8, 1.3);
 
     const tick = () => {
       if (!this.playing) return;
-      const note = this.bellNotes[this.step % this.bellNotes.length];
-      if (this.step % 3 === 0) {
-        const pad = this.padRoots[Math.floor(this.step / 3) % this.padRoots.length];
-        this.playWarmPad(pad);
-      }
-      this.playBellTone(note, 0.12, 3.8);
-      this.step += 1;
+      const note = this.modalNotes[this.phraseStep % this.modalNotes.length];
+      this.playWarmPhraseNote(note, 0.075, 4.4);
+      this.phraseStep += 1;
     };
 
-    this.timerId = window.setInterval(tick, 2050);
+    this.timerId = window.setInterval(tick, 3100);
     return true;
   }
 
-  // Delicate ascending bell shimmer when releasing a Dua Lantern (only if audio is active)
+  // Soft warm harmonic swell when releasing a Dua Lantern (no bell sound)
   public playLanternChime(): void {
-    if (!this.playing || !this.ctx || !this.masterGain) return;
-    this.playBellTone(587.33, 0.12, 3.0, 0);
-    this.playBellTone(783.99, 0.11, 3.2, 0.18);
-    this.playBellTone(1046.5, 0.1, 3.8, 0.36);
+    if (!this.playing || !this.ctx || !this.filterNode) return;
+    this.playWarmPhraseNote(349.23, 0.07, 3.6, 0);
+    this.playWarmPhraseNote(440.0, 0.065, 4.2, 0.65);
   }
 
   public stop(): void {
@@ -159,8 +180,9 @@ class AmbientMusicController {
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
     }
+    this.stopDrone();
   }
 
   public toggle(): boolean {

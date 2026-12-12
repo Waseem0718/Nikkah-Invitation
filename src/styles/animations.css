@@ -72,27 +72,57 @@
   animation: scrollBob 2.4s ease-in-out infinite;
 }
 
-/* Ambient falling lavender/ivory petals */
-@keyframes petalFall {
+/* Realistic gently drifting & tumbling flower petals */
+@keyframes petalDriftA {
   0% {
-    transform: translate3d(0, -30px, 0) rotate(0deg);
+    transform: translate3d(0, -34px, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: 0.55;
+  10% {
+    opacity: 0.72;
   }
-  55% {
-    transform: translate3d(26px, 55vh, 0) rotate(170deg);
-    opacity: 0.45;
+  32% {
+    transform: translate3d(28px, 32vh, 0) rotateX(45deg) rotateY(30deg) rotateZ(95deg);
+    opacity: 0.68;
+  }
+  65% {
+    transform: translate3d(-22px, 68vh, 0) rotateX(-35deg) rotateY(-40deg) rotateZ(210deg);
+    opacity: 0.58;
   }
   100% {
-    transform: translate3d(-18px, 108vh, 0) rotate(340deg);
+    transform: translate3d(18px, 108vh, 0) rotateX(25deg) rotateY(20deg) rotateZ(330deg);
     opacity: 0;
   }
 }
 
-.floating-petal {
-  animation: petalFall linear infinite;
+@keyframes petalDriftB {
+  0% {
+    transform: translate3d(0, -34px, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.68;
+  }
+  38% {
+    transform: translate3d(-26px, 36vh, 0) rotateX(-40deg) rotateY(35deg) rotateZ(-105deg);
+    opacity: 0.64;
+  }
+  70% {
+    transform: translate3d(24px, 72vh, 0) rotateX(40deg) rotateY(-30deg) rotateZ(-220deg);
+    opacity: 0.54;
+  }
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotateX(-20deg) rotateY(25deg) rotateZ(-340deg);
+    opacity: 0;
+  }
+}
+
+.floating-petal.drift-a {
+  animation: petalDriftA linear infinite;
+}
+
+.floating-petal.drift-b {
+  animation: petalDriftB linear infinite;
 }
 
 /* Twinkling gold stars */
@@ -234,35 +264,36 @@
   animation: bannerFadeIn 0.8s ease 0.45s both;
 }
 
-/* Golden/pearl shimmer text animation for Curtain Name Reveal */
-@keyframes shimmerSweep {
+/* Continuous, gentle champagne-gold shimmer across the couple's names */
+@keyframes coupleGoldShimmer {
   0% {
-    background-position: 180% center;
+    background-position: 200% center;
   }
   100% {
-    background-position: -180% center;
+    background-position: -200% center;
   }
 }
 
-.shimmer-text {
+.couple-name-shimmer {
+  display: inline-block;
   background: linear-gradient(
     110deg,
-    #3a1f5e 18%,
-    #7356a8 38%,
-    #d9a93f 50%,
-    #fff4cf 54%,
-    #7356a8 64%,
-    #3a1f5e 82%
+    #3a1f5e 0%,
+    #3a1f5e 34%,
+    #6e43a3 44%,
+    #d4a644 49%,
+    #f6e0a2 51%,
+    #d4a644 53%,
+    #6e43a3 58%,
+    #3a1f5e 68%,
+    #3a1f5e 100%
   );
-  background-size: 240% auto;
+  background-size: 260% auto;
   color: #3a1f5e;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-.opening-gate.is-open .shimmer-text {
-  animation: shimmerSweep 2.4s ease-in-out 0.55s forwards;
+  animation: coupleGoldShimmer 7.5s ease-in-out infinite;
 }
 
 @keyframes revealSparkle {
@@ -305,7 +336,7 @@
     transition-delay: 0s !important;
   }
 
-  .shimmer-text {
+  .couple-name-shimmer {
     background: none !important;
     -webkit-text-fill-color: var(--plum) !important;
     color: var(--plum) !important;

@@ -31,7 +31,9 @@ export function FamilySection() {
         {families.map((family) => (
           <div key={family.key} className="luxury-card family-card">
             <p className="family-heading">{family.title}</p>
-            <h3 className="family-person-name">{family.person}</h3>
+            <h3 className="family-person-name">
+              <span className="couple-name-shimmer">{family.person}</span>
+            </h3>
 
             <ul className="family-list">
               {family.members.map((member) => (

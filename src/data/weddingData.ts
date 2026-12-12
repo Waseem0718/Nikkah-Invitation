@@ -56,7 +56,7 @@ export const weddingData = {
     familyTitle: "Bride's Family",
     members: [
       { relation: 'Father', name: 'Abdhul Subhan J' },
-      { relation: 'Mother', name: 'Yasmeen A' },
+      { relation: 'Mother', name: 'Yasmeen Banu A' },
       { relation: 'Brother', name: 'Bilal A' },
     ] as FamilyMember[],
   },

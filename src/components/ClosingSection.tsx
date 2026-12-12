@@ -31,7 +31,9 @@ export function ClosingSection() {
         </div>
 
         <h2 className="closing-couple-names">
-          {weddingData.groom.name} <span>&amp;</span> {weddingData.bride.name}
+          <span className="couple-name-shimmer">{weddingData.groom.name}</span>{' '}
+          <span className="closing-amp">&amp;</span>{' '}
+          <span className="couple-name-shimmer">{weddingData.bride.name}</span>
         </h2>
 
         <div className="ornament-divider" aria-hidden="true">
