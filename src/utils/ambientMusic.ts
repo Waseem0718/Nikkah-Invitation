@@ -1,33 +1,41 @@
-// Calm, refreshing Middle Eastern-inspired ambient instrumental soundscape.
-// Uses warm low-pass filtered atmospheric pads and soft breathy ney-like modal phrases.
-// Zero bells, chimes, percussion, or vocals. Starts only after user interaction.
+// Calm, light, and uplifting warm string-based wedding soundscape.
+// Uses a joyful G-Major pentatonic/major-9th palette with soft traditional plucked strings
+// (qanun/oud-inspired) over airy, warm bowed-string chord swells. Zero bells or sad minor tones.
 
 class AmbientMusicController {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private filterNode: BiquadFilterNode | null = null;
-  private droneOscs: OscillatorNode[] = [];
+  private warmthFilter: BiquadFilterNode | null = null;
   private timerId: number | null = null;
   private playing = false;
-  private phraseStep = 0;
+  private step = 0;
 
-  // Gentle D Hijaz / Bayati-inspired meditative melodic intervals (Hz)
-  // Warm, emotionally uplifting, unhurried, and softly spaced
-  private readonly modalNotes = [
-    293.66, // D4
-    329.63, // E4 (soft passing)
-    349.23, // F4
-    440.0, // A4
-    466.16, // Bb4
-    440.0, // A4
-    349.23, // F4
-    311.13, // Eb4 (gentle Middle Eastern color)
-    293.66, // D4
-    349.23, // F4
+  // Radiant, light G-Major / Major-9th melodic phrases (Hz) — joyful & peaceful
+  private readonly stringMelody = [
     392.0, // G4
     440.0, // A4
-    349.23, // F4
-    293.66, // D4
+    493.88, // B4
+    587.33, // D5
+    659.25, // E5
+    587.33, // D5
+    493.88, // B4
+    440.0, // A4
+    523.25, // C5
+    587.33, // D5
+    659.25, // E5
+    783.99, // G5
+    659.25, // E5
+    587.33, // D5
+    493.88, // B4
+    392.0, // G4
+  ];
+
+  // Warm, uplifting major chord progressions for the light bowed-string bed (G -> Cmaj7 -> Em7 -> Dadd9)
+  private readonly stringChords = [
+    [196.0, 246.94, 293.66], // G major (G3, B3, D4)
+    [261.63, 329.63, 392.0], // C major (C4, E4, G4)
+    [164.81, 246.94, 293.66], // Em7 light lift (E3, B3, D4)
+    [146.83, 220.0, 293.66], // D5/add9 warm resolution (D3, A3, D4)
   ];
 
   private ensureContext(): boolean {
@@ -39,96 +47,82 @@ class AmbientMusicController {
 
     if (!this.ctx) {
       this.ctx = new AudioCtx();
-      this.filterNode = this.ctx.createBiquadFilter();
-      this.filterNode.type = 'lowpass';
-      this.filterNode.frequency.setValueAtTime(920, this.ctx.currentTime);
-      this.filterNode.Q.setValueAtTime(0.7, this.ctx.currentTime);
+      this.warmthFilter = this.ctx.createBiquadFilter();
+      this.warmthFilter.type = 'lowpass';
+      this.warmthFilter.frequency.setValueAtTime(1650, this.ctx.currentTime);
+      this.warmthFilter.Q.setValueAtTime(0.5, this.ctx.currentTime);
 
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
 
-      this.filterNode.connect(this.masterGain);
+      this.warmthFilter.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
     }
     return true;
   }
 
-  private startAtmosphericDrone() {
-    if (!this.ctx || !this.filterNode) return;
-    this.stopDrone();
+  // Soft, woody traditional plucked string (qanun / oud / acoustic harp character)
+  private playPluckedString(freq: number, volume = 0.09, duration = 2.4, delay = 0) {
+    if (!this.ctx || !this.warmthFilter) return;
+    const now = this.ctx.currentTime + delay;
 
+    const stringFilter = this.ctx.createBiquadFilter();
+    stringFilter.type = 'lowpass';
+    stringFilter.frequency.setValueAtTime(freq * 4.2, now);
+    stringFilter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 320), now + duration * 0.85);
+
+    const oscBody = this.ctx.createOscillator();
+    oscBody.type = 'triangle';
+    oscBody.frequency.setValueAtTime(freq, now);
+
+    const oscPluck = this.ctx.createOscillator();
+    oscPluck.type = 'sawtooth';
+    oscPluck.frequency.setValueAtTime(freq, now);
+    oscPluck.detune.setValueAtTime(2.5, now);
+
+    const pluckMix = this.ctx.createGain();
+    pluckMix.gain.setValueAtTime(0.22, now);
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(volume, now + 0.018);
+    env.gain.exponentialRampToValueAtTime(volume * 0.35, now + 0.45);
+    env.gain.exponentialRampToValueAtTime(0.0004, now + duration);
+
+    oscBody.connect(stringFilter);
+    oscPluck.connect(pluckMix).connect(stringFilter);
+    stringFilter.connect(env).connect(this.warmthFilter);
+
+    oscBody.start(now);
+    oscPluck.start(now);
+    oscBody.stop(now + duration + 0.08);
+    oscPluck.stop(now + duration + 0.08);
+  }
+
+  // Light, airy bowed-string chord swell (warm, celebratory background cushion)
+  private playWarmStringChord(freqs: number[]) {
+    if (!this.ctx || !this.warmthFilter) return;
     const now = this.ctx.currentTime;
-    // Warm D2 + A2 + D3 silk-soft drone bed with gentle detune for organic warmth
-    const droneSpecs = [
-      { freq: 146.83, detune: -3, vol: 0.09 },
-      { freq: 146.83, detune: 3, vol: 0.08 },
-      { freq: 220.0, detune: 2, vol: 0.055 },
-      { freq: 293.66, detune: -2, vol: 0.035 },
-    ];
+    const duration = 5.4;
 
-    droneSpecs.forEach(({ freq, detune, vol }) => {
-      if (!this.ctx || !this.filterNode) return;
+    freqs.forEach((freq, idx) => {
+      if (!this.ctx || !this.warmthFilter) return;
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
-      osc.detune.setValueAtTime(detune, now);
+      osc.detune.setValueAtTime(idx % 2 === 0 ? -3 : 3, now);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 2.2);
+      gain.gain.linearRampToValueAtTime(0.032, now + 1.5);
+      gain.gain.linearRampToValueAtTime(0.025, now + 3.6);
+      gain.gain.exponentialRampToValueAtTime(0.0004, now + duration);
 
-      osc.connect(gain).connect(this.filterNode);
+      osc.connect(gain).connect(this.warmthFilter);
       osc.start(now);
-      this.droneOscs.push(osc);
+      osc.stop(now + duration + 0.1);
     });
-  }
-
-  private stopDrone() {
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    this.droneOscs.forEach((osc) => {
-      try {
-        osc.stop(now + 0.55);
-      } catch {
-        // Ignore already stopped oscillators
-      }
-    });
-    this.droneOscs = [];
-  }
-
-  // Soft breathy ney-flute / warm atmospheric swell (no sharp bell attack)
-  private playWarmPhraseNote(freq: number, volume = 0.085, duration = 4.4, delay = 0) {
-    if (!this.ctx || !this.filterNode) return;
-    const now = this.ctx.currentTime + delay;
-
-    const mainOsc = this.ctx.createOscillator();
-    mainOsc.type = 'triangle';
-    mainOsc.frequency.setValueAtTime(freq * 0.996, now);
-    mainOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.55);
-
-    // Subtle warm fifth/octave breath layer
-    const softOsc = this.ctx.createOscillator();
-    softOsc.type = 'sine';
-    softOsc.frequency.setValueAtTime(freq, now);
-
-    const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(volume, now + 1.15);
-    env.gain.linearRampToValueAtTime(volume * 0.65, now + duration * 0.65);
-    env.gain.exponentialRampToValueAtTime(0.0004, now + duration);
-
-    const triGain = this.ctx.createGain();
-    triGain.gain.setValueAtTime(0.35, now);
-
-    mainOsc.connect(triGain).connect(env);
-    softOsc.connect(env);
-    env.connect(this.filterNode);
-
-    mainOsc.start(now);
-    softOsc.start(now);
-    mainOsc.stop(now + duration + 0.1);
-    softOsc.stop(now + duration + 0.1);
   }
 
   public start(): boolean {
@@ -144,30 +138,36 @@ class AmbientMusicController {
     const now = this.ctx.currentTime;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-    this.masterGain.gain.linearRampToValueAtTime(0.42, now + 1.8);
+    this.masterGain.gain.linearRampToValueAtTime(0.45, now + 1.1);
 
-    this.startAtmosphericDrone();
-
-    // Gentle welcoming atmospheric swell on curtain open
-    this.playWarmPhraseNote(293.66, 0.075, 4.6, 0.2);
-    this.playWarmPhraseNote(440.0, 0.065, 4.8, 1.3);
+    // Light, joyful ascending string strum on opening
+    this.playWarmStringChord(this.stringChords[0]);
+    this.playPluckedString(392.0, 0.08, 2.6, 0.05);
+    this.playPluckedString(493.88, 0.08, 2.6, 0.24);
+    this.playPluckedString(587.33, 0.085, 2.8, 0.44);
+    this.playPluckedString(783.99, 0.075, 3.0, 0.68);
 
     const tick = () => {
       if (!this.playing) return;
-      const note = this.modalNotes[this.phraseStep % this.modalNotes.length];
-      this.playWarmPhraseNote(note, 0.075, 4.4);
-      this.phraseStep += 1;
+      const note = this.stringMelody[this.step % this.stringMelody.length];
+      if (this.step % 4 === 0) {
+        const chord = this.stringChords[Math.floor(this.step / 4) % this.stringChords.length];
+        this.playWarmStringChord(chord);
+      }
+      this.playPluckedString(note, 0.085, 2.4);
+      this.step += 1;
     };
 
-    this.timerId = window.setInterval(tick, 3100);
+    this.timerId = window.setInterval(tick, 1250);
     return true;
   }
 
-  // Soft warm harmonic swell when releasing a Dua Lantern (no bell sound)
+  // Warm joyful string flourish when releasing a Dua Lantern
   public playLanternChime(): void {
-    if (!this.playing || !this.ctx || !this.filterNode) return;
-    this.playWarmPhraseNote(349.23, 0.07, 3.6, 0);
-    this.playWarmPhraseNote(440.0, 0.065, 4.2, 0.65);
+    if (!this.playing || !this.ctx || !this.warmthFilter) return;
+    this.playPluckedString(493.88, 0.085, 2.5, 0);
+    this.playPluckedString(587.33, 0.085, 2.6, 0.16);
+    this.playPluckedString(783.99, 0.09, 3.0, 0.34);
   }
 
   public stop(): void {
@@ -180,9 +180,8 @@ class AmbientMusicController {
       const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(Math.max(this.masterGain.gain.value, 0.0001), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+      this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
     }
-    this.stopDrone();
   }
 
   public toggle(): boolean {
