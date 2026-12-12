@@ -39,8 +39,13 @@ export function HeroInvitation() {
             <span className="monogram-pill">{weddingData.monogram}</span>
           </div>
 
-          <p className="hero-message">{weddingData.invitationMessage.opening}</p>
-          <p className="hero-message">{weddingData.invitationMessage.closing}</p>
+          <div className="hero-message-group">
+            {weddingData.invitationMessage.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="hero-message">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </div>
 
         <div className="hero-mosque-wrap">

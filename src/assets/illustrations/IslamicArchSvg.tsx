@@ -8,24 +8,24 @@ export function IslamicArchSvg() {
     >
       <defs>
         <linearGradient id="curtainGradL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#854D9E" stopOpacity="0.6" />
-          <stop offset="55%" stopColor="#B98CC9" stopOpacity="0.38" />
-          <stop offset="100%" stopColor="#D7BDE6" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="#7356A8" stopOpacity="0.6" />
+          <stop offset="55%" stopColor="#A98FE0" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#C8B6F0" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id="curtainGradR" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#854D9E" stopOpacity="0.6" />
-          <stop offset="55%" stopColor="#B98CC9" stopOpacity="0.38" />
-          <stop offset="100%" stopColor="#D7BDE6" stopOpacity="0.18" />
+          <stop offset="0%" stopColor="#7356A8" stopOpacity="0.6" />
+          <stop offset="55%" stopColor="#A98FE0" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#C8B6F0" stopOpacity="0.2" />
         </linearGradient>
         <pattern id="cornerLattice" width="32" height="32" patternUnits="userSpaceOnUse">
           <path
             d="M16 2L30 16L16 30L2 16Z"
             fill="none"
-            stroke="#854D9E"
+            stroke="#7356A8"
             strokeOpacity="0.28"
             strokeWidth="1"
           />
-          <circle cx="16" cy="16" r="2.2" fill="#C6922C" fillOpacity="0.38" />
+          <circle cx="16" cy="16" r="2.2" fill="#C9972E" fillOpacity="0.38" />
         </pattern>
       </defs>
 

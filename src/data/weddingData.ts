@@ -51,11 +51,11 @@ export const weddingData = {
   },
 
   bride: {
-    name: 'Naziya Banu A',
-    shortName: 'Naziya Banu',
+    name: 'Naziya Begum A',
+    shortName: 'Naziya Begum',
     familyTitle: "Bride's Family",
     members: [
-      { relation: 'Father', name: 'Abdhul Subhan S' },
+      { relation: 'Father', name: 'Abdhul Subhan J' },
       { relation: 'Mother', name: 'Yasmeen A' },
       { relation: 'Brother', name: 'Bilal A' },
     ] as FamilyMember[],
@@ -68,10 +68,11 @@ export const weddingData = {
   displayDay: 'Thursday',
 
   invitationMessage: {
-    opening:
-      'With the boundless blessings of Almighty Allah and the love and prayers of our families, we cordially invite you to grace the auspicious occasion of the wedding of our beloved children.',
-    closing:
-      'Your gracious presence, heartfelt prayers, and warm blessings will make this joyous celebration truly memorable.',
+    paragraphs: [
+      'With the blessings of Almighty Allah and the love and support of our families, we are delighted to invite you to celebrate the wedding of our beloved children, Irfan Khan I and Naziya Begum A.',
+      'We warmly request the honour of your presence and seek your heartfelt wishes, prayers and blessings as they begin their beautiful journey together.',
+      'Your presence will make this joyous occasion even more special and memorable.',
+    ],
   },
 
   events: [
@@ -83,7 +84,7 @@ export const weddingData = {
       day: 'Thursday',
       time: '11:30 AM – 12:30 PM',
       description:
-        'Join us as Irfan Khan I and Naziya Banu A unite in the sacred bond of Nikkah with the blessings of Almighty Allah.',
+        'Join us as Irfan Khan I and Naziya Begum A unite in the sacred bond of Nikkah with the blessings of Almighty Allah.',
       icon: 'nikkah',
     },
     {
@@ -184,6 +185,6 @@ export const weddingData = {
     duaEnglish:
       'May Allah bless you both, shower His blessings upon you, and unite you together in goodness.',
     hostedBy: 'With Warm Regards & Best Compliments From',
-    familiesLine: 'The Families of Late Imran Khan A & Abdhul Subhan S',
+    familiesLine: 'The Families of Late Imran Khan A & Abdhul Subhan J',
   },
 };

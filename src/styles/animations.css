@@ -234,6 +234,53 @@
   animation: bannerFadeIn 0.8s ease 0.45s both;
 }
 
+/* Golden/pearl shimmer text animation for Curtain Name Reveal */
+@keyframes shimmerSweep {
+  0% {
+    background-position: 180% center;
+  }
+  100% {
+    background-position: -180% center;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #3a1f5e 18%,
+    #7356a8 38%,
+    #d9a93f 50%,
+    #fff4cf 54%,
+    #7356a8 64%,
+    #3a1f5e 82%
+  );
+  background-size: 240% auto;
+  color: #3a1f5e;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.opening-gate.is-open .shimmer-text {
+  animation: shimmerSweep 2.4s ease-in-out 0.55s forwards;
+}
+
+@keyframes revealSparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(25deg);
+  }
+}
+
+.opening-gate.is-open .reveal-sparkle {
+  animation: revealSparkle 1.8s ease-in-out both;
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -252,5 +299,15 @@
 
   .ambient-layer {
     display: none;
+  }
+
+  .opening-gate.is-open {
+    transition-delay: 0s !important;
+  }
+
+  .shimmer-text {
+    background: none !important;
+    -webkit-text-fill-color: var(--plum) !important;
+    color: var(--plum) !important;
   }
 }
