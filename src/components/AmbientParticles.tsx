@@ -10,16 +10,16 @@ interface PetalSpec {
 }
 
 const PETALS: PetalSpec[] = [
-  { left: '5%', size: 17, duration: '15s', delay: '0s', variant: 'drift-a', shape: 0, colorLight: '#FFFDF9', colorBase: '#C8B6F0' },
-  { left: '14%', size: 14, duration: '19s', delay: '4.2s', variant: 'drift-b', shape: 1, colorLight: '#FFF8F0', colorBase: '#E5D3F8' },
+  { left: '5%', size: 17, duration: '15s', delay: '0s', variant: 'drift-a', shape: 0, colorLight: '#FFFDF9', colorBase: '#D7BDE6' },
+  { left: '14%', size: 14, duration: '19s', delay: '4.2s', variant: 'drift-b', shape: 1, colorLight: '#FFF8F0', colorBase: '#E9D3F2' },
   { left: '23%', size: 19, duration: '16.5s', delay: '1.6s', variant: 'drift-a', shape: 2, colorLight: '#FFF9EC', colorBase: '#E9CFA0' },
-  { left: '33%', size: 15, duration: '21s', delay: '7.5s', variant: 'drift-b', shape: 0, colorLight: '#FFFFFF', colorBase: '#B79CE8' },
-  { left: '42%', size: 16, duration: '14.5s', delay: '3.1s', variant: 'drift-a', shape: 1, colorLight: '#FFFDF9', colorBase: '#DFCEF7' },
-  { left: '52%', size: 18, duration: '18s', delay: '9.2s', variant: 'drift-b', shape: 2, colorLight: '#FFF9F2', colorBase: '#C4ADEF' },
-  { left: '61%', size: 14, duration: '16s', delay: '2.4s', variant: 'drift-a', shape: 0, colorLight: '#FFF8EB', colorBase: '#E6CB98' },
-  { left: '70%', size: 20, duration: '20s', delay: '6.1s', variant: 'drift-b', shape: 1, colorLight: '#FFFFFF', colorBase: '#B494E6' },
-  { left: '79%', size: 15, duration: '15.5s', delay: '0.9s', variant: 'drift-a', shape: 2, colorLight: '#FFFDF9', colorBase: '#D9C6F5' },
-  { left: '87%', size: 17, duration: '18.5s', delay: '5.4s', variant: 'drift-b', shape: 0, colorLight: '#FFF8F0', colorBase: '#C8B6F0' },
+  { left: '33%', size: 15, duration: '21s', delay: '7.5s', variant: 'drift-b', shape: 0, colorLight: '#FFFDF9', colorBase: '#C49AD6' },
+  { left: '42%', size: 16, duration: '14.5s', delay: '3.1s', variant: 'drift-a', shape: 1, colorLight: '#FFFDF9', colorBase: '#E2C9EE' },
+  { left: '52%', size: 18, duration: '18s', delay: '9.2s', variant: 'drift-b', shape: 2, colorLight: '#FFF9F2', colorBase: '#B98CC9' },
+  { left: '61%', size: 14, duration: '16s', delay: '2.4s', variant: 'drift-a', shape: 0, colorLight: '#FFF8EB', colorBase: '#E4BF6B' },
+  { left: '70%', size: 20, duration: '20s', delay: '6.1s', variant: 'drift-b', shape: 1, colorLight: '#FFFDF9', colorBase: '#C195D2' },
+  { left: '79%', size: 15, duration: '15.5s', delay: '0.9s', variant: 'drift-a', shape: 2, colorLight: '#FFFDF9', colorBase: '#DCC2EA' },
+  { left: '87%', size: 17, duration: '18.5s', delay: '5.4s', variant: 'drift-b', shape: 0, colorLight: '#FFF8F0', colorBase: '#D7BDE6' },
   { left: '94%', size: 14, duration: '17s', delay: '8.3s', variant: 'drift-a', shape: 1, colorLight: '#FFFDF7', colorBase: '#E8D5B2' },
 ];
 

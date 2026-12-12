@@ -55,9 +55,9 @@ export function OpeningGate({ isOpen, onOpen }: OpeningGateProps) {
         <svg viewBox="0 0 1200 72" preserveAspectRatio="none" width="100%" height="100%">
           <defs>
             <linearGradient id="valanceVelvet" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#351C5B" />
-              <stop offset="65%" stopColor="#5C3B8F" />
-              <stop offset="100%" stopColor="#462875" />
+              <stop offset="0%" stopColor="#411955" />
+              <stop offset="65%" stopColor="#72398B" />
+              <stop offset="100%" stopColor="#56246E" />
             </linearGradient>
             <linearGradient id="valanceGold" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#C9972E" />

@@ -278,18 +278,18 @@
   display: inline-block;
   background: linear-gradient(
     110deg,
-    #3a1f5e 0%,
-    #3a1f5e 34%,
-    #6e43a3 44%,
+    #59286e 0%,
+    #59286e 34%,
+    #854d9e 44%,
     #d4a644 49%,
     #f6e0a2 51%,
     #d4a644 53%,
-    #6e43a3 58%,
-    #3a1f5e 68%,
-    #3a1f5e 100%
+    #854d9e 58%,
+    #59286e 68%,
+    #59286e 100%
   );
   background-size: 260% auto;
-  color: #3a1f5e;
+  color: #59286e;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;

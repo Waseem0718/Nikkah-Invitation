@@ -1,20 +1,20 @@
 :root {
-  /* Brighter luminous lavender-lilac theme with high-contrast elder-friendly ink & warm gold */
-  --ivory-light: #ffffff;
-  --ivory: #f2edfa;
-  --blush-cream: #e9e0f9;
-  --warm-mist: #dfd2f6;
-  --lavender-pale: #c8b6f0;
-  --lavender-soft: #b299e6;
-  --lavender-mauve: #8f6fd1;
-  --lavender-mid: #7356a8;
-  --plum: #3a1f5e;
-  --plum-deep: #261938;
-  --gold: #9a6d18;
-  --gold-bright: #c9972e;
-  --gold-soft: #e6c473;
-  --taupe: #4d3570;
-  --foliage: #3f5340;
+  /* Version 2: Previous Royal-Plum & Warm Cream aesthetic colour grading (from 541827f) */
+  --ivory-light: #fffdf9;
+  --ivory: #f8f2fa;
+  --blush-cream: #f4eaf8;
+  --warm-mist: #ece0f2;
+  --lavender-pale: #d7bde6;
+  --lavender-soft: #b98cc9;
+  --lavender-mauve: #9f6db5;
+  --lavender-mid: #854d9e;
+  --plum: #59286e;
+  --plum-deep: #3d1c4d;
+  --gold: #a6761c;
+  --gold-bright: #c6922c;
+  --gold-soft: #e4bf6b;
+  --taupe: #6d4f73;
+  --foliage: #4f5e47;
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -23,8 +23,8 @@
   --font-arabic: 'Amiri', Georgia, serif;
 
   /* Elevation & Radius */
-  --shadow-soft: 0 10px 30px rgba(72, 43, 118, 0.13);
-  --shadow-card: 0 14px 38px rgba(72, 43, 118, 0.16);
+  --shadow-soft: 0 10px 30px rgba(89, 40, 110, 0.12);
+  --shadow-card: 0 14px 36px rgba(89, 40, 110, 0.15);
   --radius-card: 22px;
   --radius-pill: 999px;
 }
@@ -53,14 +53,14 @@ body {
   -webkit-font-smoothing: antialiased;
   background-color: var(--ivory);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%237356a8' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M32 4L60 32L32 60L4 32Z'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23c9972e' fill-opacity='0.2' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23854d9e' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M32 4L60 32L32 60L4 32Z'/%3E%3Cpath d='M32 14L50 32L32 50L14 32Z'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23c6922c' fill-opacity='0.18' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(
       180deg,
-      #f6f1fc 0%,
-      #ece3fa 26%,
-      #e2d4f7 52%,
-      #eee6fb 76%,
-      #dfd0f6 100%
+      #fffdf9 0%,
+      #f8f1fb 24%,
+      #f2e6f7 50%,
+      #f8f1fb 76%,
+      #ead9f2 100%
     );
 }
 
@@ -167,7 +167,7 @@ body.scroll-locked {
 /* Luxury surface card */
 .luxury-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(244, 238, 252, 0.94));
+  background: linear-gradient(160deg, rgba(255, 253, 249, 0.97), rgba(244, 234, 248, 0.92));
   border: 1.5px solid var(--lavender-pale);
   border-radius: var(--radius-card);
   padding: 28px 20px;
@@ -230,7 +230,7 @@ body.scroll-locked {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #ede4fa 52%, #d8c6f3 100%);
+  background: radial-gradient(ellipse at 50% 42%, #fffdf9 0%, #f6ecfa 52%, #e6d2ef 100%);
   overflow: hidden;
   transition: opacity 0.85s ease 2.45s, visibility 0.85s ease 2.45s;
 }
@@ -257,41 +257,38 @@ body.scroll-locked {
   opacity: 0;
 }
 
-/* Realistic 3D draped lavender velvet/silk wedding curtains */
+/* Realistic 3D draped royal-plum velvet/silk wedding curtains */
 .curtain-panel {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 52%;
   z-index: 3;
-  background-color: #5b3b90;
+  background-color: #6b3582;
   background-image:
-    /* Overhead stage spotlight falloff */
     radial-gradient(ellipse at 50% 0%, rgba(255, 245, 224, 0.24) 0%, transparent 56%),
-    /* Deep organic velvet vertical drapery folds (asymmetric widths for realism) */
     linear-gradient(
       90deg,
-      rgba(36, 17, 68, 0.62) 0%,
-      rgba(130, 98, 194, 0.28) 6%,
-      rgba(218, 202, 248, 0.34) 11%,
-      rgba(64, 38, 110, 0.45) 17%,
-      rgba(155, 124, 214, 0.24) 24%,
-      rgba(225, 212, 250, 0.3) 31%,
-      rgba(48, 26, 86, 0.52) 39%,
-      rgba(146, 114, 208, 0.26) 47%,
-      rgba(214, 198, 246, 0.32) 55%,
-      rgba(54, 30, 96, 0.48) 63%,
-      rgba(156, 126, 216, 0.28) 72%,
-      rgba(226, 214, 250, 0.34) 80%,
-      rgba(46, 24, 84, 0.56) 89%,
-      rgba(128, 96, 192, 0.26) 95%,
-      rgba(34, 15, 64, 0.65) 100%
+      rgba(50, 16, 66, 0.62) 0%,
+      rgba(155, 98, 178, 0.28) 6%,
+      rgba(228, 202, 238, 0.34) 11%,
+      rgba(78, 34, 98, 0.45) 17%,
+      rgba(170, 118, 192, 0.24) 24%,
+      rgba(232, 210, 242, 0.3) 31%,
+      rgba(62, 24, 80, 0.52) 39%,
+      rgba(162, 108, 184, 0.26) 47%,
+      rgba(226, 198, 238, 0.32) 55%,
+      rgba(68, 28, 86, 0.48) 63%,
+      rgba(172, 120, 194, 0.28) 72%,
+      rgba(234, 212, 244, 0.34) 80%,
+      rgba(58, 20, 76, 0.56) 89%,
+      rgba(150, 96, 174, 0.26) 95%,
+      rgba(44, 14, 60, 0.65) 100%
     ),
-    /* Vertical depth lighting from top rod down to floor hem */
-    linear-gradient(180deg, #432673 0%, #6f4ea8 32%, #8566be 68%, #4d2e80 100%);
+    linear-gradient(180deg, #522069 0%, #81479b 32%, #9761b0 68%, #5b2673 100%);
   box-shadow:
-    inset 0 28px 46px rgba(28, 12, 56, 0.55),
-    inset 0 -36px 56px rgba(28, 12, 56, 0.48);
+    inset 0 28px 46px rgba(38, 12, 52, 0.55),
+    inset 0 -36px 56px rgba(38, 12, 52, 0.48);
   transition: transform 1.85s cubic-bezier(0.62, 0.04, 0.22, 1);
   will-change: transform;
 }
@@ -565,9 +562,9 @@ body.scroll-locked {
   width: 100%;
   max-width: 780px;
   border-radius: 28px;
-  background: linear-gradient(180deg, #ffffff 0%, #f7f3fd 58%, #ece2fa 100%);
+  background: linear-gradient(180deg, #fffdf9 0%, #faf2fb 58%, #f1e3f6 100%);
   border: 1.5px solid var(--lavender-pale);
-  box-shadow: 0 22px 54px rgba(72, 43, 118, 0.16);
+  box-shadow: 0 22px 54px rgba(89, 40, 110, 0.16);
   padding: 142px 20px 36px;
   text-align: center;
   overflow: hidden;
@@ -1283,12 +1280,12 @@ body.scroll-locked {
   padding: 36px 20px 32px;
   background: radial-gradient(
       ellipse at 50% 0%,
-      rgba(161, 132, 218, 0.45) 0%,
-      rgba(68, 43, 114, 0.96) 52%,
-      #2d1c4c 100%
+      rgba(173, 126, 189, 0.4) 0%,
+      rgba(83, 46, 98, 0.96) 52%,
+      #3b1f48 100%
     );
   border: 1.5px solid var(--gold-soft);
-  box-shadow: 0 20px 50px rgba(45, 28, 76, 0.3);
+  box-shadow: 0 20px 50px rgba(59, 31, 72, 0.3);
   color: var(--ivory-light);
   overflow: hidden;
 }
