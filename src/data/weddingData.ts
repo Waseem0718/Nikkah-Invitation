@@ -55,7 +55,7 @@ export const weddingData = {
     shortName: 'Naziya Begum',
     familyTitle: "Bride's Family",
     members: [
-      { relation: 'Father', name: 'Abdhul Subhan J' },
+      { relation: 'Father', name: 'Abdul Suban N' },
       { relation: 'Mother', name: 'Yasmeen Banu A' },
       { relation: 'Brother', name: 'Bilal A' },
     ] as FamilyMember[],
@@ -185,6 +185,6 @@ export const weddingData = {
     duaEnglish:
       'May Allah bless you both, shower His blessings upon you, and unite you together in goodness.',
     hostedBy: 'With Warm Regards & Best Compliments From',
-    familiesLine: 'The Families of Late Imran Khan A & Abdhul Subhan J',
+    familiesLine: 'The Families of Late Imran Khan A & Abdul Suban N',
   },
 };
